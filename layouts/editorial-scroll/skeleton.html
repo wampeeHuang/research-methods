@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>{{CHANNEL_NAME}} · 选材调研报告</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Work+Sans:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<!-- CSS source: layouts/editorial-scroll/style.css — embedded inline for standalone output -->
+<style>
+/* ═══════════════ SWISS EDITORIAL ═══════════════ */
+:root {
+  --paper:    #F2EEDF;
+  --ink:      #2A241B;
+  --ink-soft: #5C5345;
+  --muted:    #8C8275;
+  --border:   #D9D4C7;
+  --pink:     #E07A5F;
+  --lemon:    #F2CC8F;
+  --blush:    #E6B89C;
+  --sage:     #81B29A;
+  --lilac:    #9A8FB5;
+  --nav-bg:   rgba(242,238,223,0.94);
+  --card-bg:  #fff;
+  --table-hd: rgba(0,0,0,0.03);
+  --grid-bg:  rgba(0,0,0,0.02);
+  --hl-p-bg:  rgba(224,122,95,0.08);
+  --hl-g-bg:  rgba(129,178,154,0.10);
+}
+
+/* ── Dark Theme ── */
+[data-theme="dark"] {
+  --paper:    #1a1a18;
+  --ink:      #E8E4D9;
+  --ink-soft: #B5AFA0;
+  --muted:    #7A7265;
+  --border:   #3D3830;
+  --nav-bg:   rgba(26,26,24,0.94);
+  --card-bg:  #242320;
+  --table-hd: rgba(255,255,255,0.04);
+  --grid-bg:  rgba(255,255,255,0.03);
+  --hl-p-bg:  rgba(224,122,95,0.12);
+  --hl-g-bg:  rgba(129,178,154,0.12);
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; background:#1a1a1a; }
+body {
+  background:var(--paper); color:var(--ink);
+  font-family:"Work Sans","Noto Sans SC",sans-serif;
+  line-height:1.75; font-weight:350;
+}
+a { color:var(--ink-soft); }
+
+/* ── Fixed Nav ── */
+#topnav {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  display:flex; align-items:center; gap:0;
+  padding:14px 48px;
+  background:var(--nav-bg);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  font-size:14px; font-weight:450;
+  overflow-x:auto; white-space:nowrap;
+}
+#topnav .brand {
+  font-family:"Cormorant Garamond","Noto Serif SC",serif;
+  font-weight:500; font-size:20px; margin-right:32px;
+  color:var(--ink); text-decoration:none;
+}
+#topnav a {
+  color:var(--ink-soft); text-decoration:none;
+  padding:6px 16px; border-radius:12px; font-size:13px;
+  transition:all 0.15s;
+}
+#topnav a:hover, #topnav a.on { color:var(--ink); background:rgba(42,36,27,0.06); }
+
+/* ── Hero ── */
+.hero {
+  margin-top:60px; padding:80px 48px 60px; text-align:center;
+}
+.hero h1 {
+  font-family:"Noto Serif SC","Cormorant Garamond",serif;
+  font-weight:900; font-size:clamp(48px, 8vw, 80px);
+  letter-spacing:0.04em; line-height:1.1;
+}
+.hero h1 span { font-weight:400; display:block; font-size:0.45em; letter-spacing:0.12em; color:var(--muted); margin-top:8px; }
+
+/* ── Main Layout ── */
+main { max-width:960px; margin:0 auto; padding:0 32px 120px; }
+
+/* ── Section ── */
+section { margin:64px 0; scroll-margin-top:80px; }
+section h2 {
+  font-family:"Noto Serif SC","Cormorant Garamond",serif;
+  font-weight:700; font-size:28px; letter-spacing:0.02em;
+  margin-bottom:20px; padding-bottom:10px;
+  border-bottom:2px solid var(--border);
+  display:flex; align-items:center; gap:12px;
+}
+section h2 .num { font-weight:400; color:var(--muted); font-size:0.7em; flex-shrink:0; }
+
+/* ── Section tag ── */
+.section-tag { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:16px; }
+
+/* ── Sub-headings ── */
+h3 {
+  font-family:"Noto Serif SC",serif;
+  font-weight:600; font-size:20px; margin:32px 0 12px; color:var(--ink);
+}
+p { margin:8px 0; font-size:15px; }
+ul, ol { padding-left:22px; margin:8px 0; }
+li { margin:4px 0; font-size:14px; }
+
+/* ── Cards ── */
+.card {
+  background:var(--card-bg); border-radius:14px; padding:28px 32px;
+  margin:20px 0; border:1px solid var(--border);
+  box-shadow:0 2px 16px rgba(0,0,0,0.04);
+}
+
+/* ── Supply cards ── */
+.supply-card {
+  background:rgba(0,0,0,0.02); border-radius:12px; padding:22px 28px; margin:14px 0;
+  border:1px solid var(--border);
+}
+.supply-card.warn { border-left:3px solid var(--pink); }
+
+/* ── Tables ── */
+table { width:100%; border-collapse:collapse; margin:14px 0 22px; font-size:13px; }
+thead th {
+  background:var(--table-hd); text-align:left; padding:10px 14px;
+  font-weight:600; color:var(--ink-soft); font-size:11px;
+  text-transform:uppercase; letter-spacing:0.06em; border-bottom:2px solid var(--border);
+}
+tbody td { padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top; }
+tbody tr:last-child td { border-bottom:none; }
+
+/* ── Blockquotes ── */
+blockquote {
+  border-left:3px solid var(--pink); padding:10px 18px; margin:14px 0;
+  background:rgba(224,122,95,0.05); font-style:italic; color:var(--ink-soft);
+  font-size:14px; border-radius:0 8px 8px 0;
+}
+
+/* ── Highlight Boxes ── */
+.hl { padding:14px 20px; border-radius:10px; margin:14px 0; font-size:14px; }
+.hl-p { background:var(--hl-p-bg); border:1px solid rgba(224,122,95,0.18); }
+.hl-p strong { color:var(--pink); }
+.hl-g { background:var(--hl-g-bg); }
+.hl-g strong { color:var(--sage); }
+
+/* ── Grids ── */
+.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:16px 0; }
+.grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:16px 0; }
+.grid-item {
+  background:var(--grid-bg); border-radius:10px; padding:20px;
+}
+.grid-item .label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; }
+.grid-item .value { font-size:16px; font-weight:600; margin:6px 0; }
+
+/* ── Decision Cards ── */
+.decision-card {
+  background:#fff; border-radius:12px; padding:22px; border:1px solid var(--border);
+}
+.decision-card .route { font-weight:700; font-size:17px; margin-bottom:4px; }
+.decision-card .subtitle { margin-bottom:10px; }
+
+/* ── Score Bar ── */
+.score-bar { display:flex; align-items:center; gap:8px; }
+.bar-bg { flex:1; height:8px; background:rgba(0,0,0,0.06); border-radius:4px; overflow:hidden; }
+.bar-fill { height:100%; border-radius:4px; }
+.bar-num { font-weight:700; font-size:15px; min-width:32px; }
+
+/* ── Badges ── */
+.badge { font-size:10px; padding:2px 10px; border-radius:10px; text-transform:uppercase; letter-spacing:0.06em; font-weight:600; }
+.badge-go { background:var(--sage); color:#fff; }
+.badge-warn { background:var(--lemon); color:var(--ink); }
+.badge-no { background:var(--pink); color:#fff; }
+.badge-opp { background:var(--lilac); color:#fff; }
+
+/* ── Signal indicators ── */
+.signal-2 { color:var(--lemon); font-size:16px; }
+.signal-3 { color:var(--pink); font-size:16px; font-weight:700; }
+
+/* ── Key Insight ── */
+.key-insight {
+  display:flex; align-items:flex-start; gap:16px;
+  padding:18px 24px; border-radius:12px;
+  background:rgba(129,178,154,0.10);
+  font-size:15px; line-height:1.6;
+}
+.key-insight .label { font-weight:700; color:var(--sage); flex-shrink:0; }
+
+/* ── Step List ── */
+.step-list { list-style:none; padding:0; counter-reset:step; }
+.step-list li { counter-increment:step; margin:14px 0; padding:16px 20px; background:#fff; border-radius:10px; border:1px solid var(--border); }
+.step-title { font-weight:600; font-size:15px; margin-bottom:4px; }
+.step-title::before { content:counter(step) ". "; color:var(--sage); }
+.step-desc { font-size:13px; color:var(--ink-soft); }
+
+/* ── Footer ── */
+.footer {
+  text-align:center; padding:40px 0; font-size:12px; color:var(--muted);
+  border-top:1px solid var(--border); margin-top:60px;
+}
+
+/* ── Responsive ── */
+@media (max-width:720px) {
+  .grid-2, .grid-3 { grid-template-columns:1fr; }
+  #topnav { padding:10px 20px; }
+  main { padding:0 16px 80px; }
+  .hero { padding:60px 24px 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ FIXED NAV ═══════════════ -->
+<nav id="topnav">
+  <a href="#hero" class="brand">{{CHANNEL_NAME_SHORT}}</a>
+  <a href="#context">背景</a>
+  <a href="#demand">需求地图</a>
+  <a href="#supply">供给侧</a>
+  <a href="#matrix">交叉矩阵</a>
+  <a href="#competition">竞品空白</a>
+  <a href="#sourcemap">片源地图</a>
+  <a href="#decision">路线</a>
+  <button id="theme-toggle" title="切换明暗主题" style="margin-left:auto;background:none;border:1px solid var(--border);color:var(--ink-soft);padding:4px 12px;border-radius:12px;font-size:12px;cursor:pointer;font-family:inherit;">🌙</button>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<div class="hero" id="hero">
+  <h1>{{CHANNEL_NAME_CN}}<span>{{SUBTITLE}}</span></h1>
+</div>
+
+<main>
+
+<!-- ═══════════════ 01 背景 ═══════════════ -->
+<section id="context">
+  <h2><span class="num">01</span>我们要回答什么问题</h2>
+  {{FILL: 3-5条待验证的核心问题。例：B站解说频道选材方向有哪些？各品类的供给和竞争状态如何？哪个方向窗口最紧迫？}}
+</section>
+
+<!-- ═══════════════ 02 需求地图 ═══════════════ -->
+<section id="demand">
+  <h2><span class="num">02</span>需求侧：B站解说品类供需地图</h2>
+  <div class="section-tag">{{FILL: 数据来源标注}}</div>
+  {{FILL: 需求品类表格。列：品类、信号强度、供给状态、已验证案例。
+  规则：按综合机会分降序排列。D3→D1→D4→D5→D2。}}
+</section>
+
+<!-- ═══════════════ 03 供给侧扫描 ═══════════════ -->
+<section id="supply">
+  <h2><span class="num">03</span>供给侧：五个品类 × 全球内容供给</h2>
+  <div class="section-tag">{{FILL: Gate 标注}}</div>
+  <p>{{FILL: 总述}}</p>
+
+  {{FILL: 五个品类卡片，每个一个 h3 + supply-card div。
+  顺序：D3→D1→D4→D5→D2（按综合机会分降序）。
+  每个卡片包含：供给来源、具体站点/区域、片源可达性、版权安全、竞争壁垒。
+  版权层代码(L0-L5)必须在表格下方有脚注注释。
+  有外部链接的站点名必须做成超链接。}}
+</section>
+
+<!-- ═══════════════ 04 交叉矩阵 ═══════════════ -->
+<section id="matrix">
+  <h2><span class="num">04</span>交叉矩阵：五品类 × 供给侧综合评分</h2>
+  {{FILL: 五品类交叉评分表。列：品类、全球供给总量、供给可达性、版权安全、B站竞争、需求信号、综合机会分。
+  顺序按综合机会分降序。下方附三个决策卡片（选前三个品类）。
+  结论区标注哪些品类通过、哪些有问题。}}
+</section>
+
+<!-- ═══════════════ 05 竞品空白 ═══════════════ -->
+<section id="competition">
+  <h2><span class="num">05</span>竞品空白：按品类验证</h2>
+  {{FILL: 五品类竞品表。列：品类、B站现有玩家、覆盖度、空白在哪。
+  每个玩家名称做成 B站空间超链接（需要先搜索确认UID）。
+  顺序按综合机会分降序。}}
+  <div class="hl hl-p">
+    <strong>三个"永不做"：</strong><br>
+    {{FILL: 红线清单}}
+  </div>
+</section>
+
+<!-- ═══════════════ 06 片源地图 ═══════════════ -->
+<section id="sourcemap">
+  <h2><span class="num">06</span>片源地图：各区域下载路径实测</h2>
+  <div class="section-tag">{{FILL: 标注}}</div>
+  <p>{{FILL: 总述：不估⭐，给具体站点名称和实测结论。}}</p>
+
+  {{FILL: 每个区域一个 h3 + supply-card 卡片，包含4列表格(类型/站点/说明)。
+  所有站点名做成可点击超链接。
+  区域顺序：印度→东南亚→东欧→拉美→土耳其→美国PD→苏联→D4真实事件→D5脑洞世界观。
+  末尾加"通用工具"表。}}
+</section>
+
+<!-- ═══════════════ 07 路线 ═══════════════ -->
+<section id="decision">
+  <h2><span class="num">07</span>路线：Phase 2 实测计划</h2>
+
+  <div class="hl hl-g" style="font-size:15px;">
+    <strong>{{FILL: Gate 判定结果}}</strong><br>
+    {{FILL: 策略摘要}}
+  </div>
+
+  <h3>Phase 2 步骤</h3>
+  <ol class="step-list">
+    {{FILL: 3-5个步骤。每个 li 含 step-title + step-desc。
+    片源实测必须排第一。}}
+  </ol>
+
+  <h3 style="margin-top:36px;">窗口紧迫度：按时间窗口排序</h3>
+  <div class="card">
+    <table>
+      <thead><tr><th>紧迫度</th><th>品类</th><th>为什么现在</th><th>窗口剩余</th><th>被抢先后果</th></tr></thead>
+      <tbody>
+        {{FILL: 按窗口紧迫度降序排列。D4排第一(3-6月), D3第二(6-12月), D2第三(12月+), D5第四(长期), D1最后(观望)}}
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:8px;">{{FILL: 一句话结论}}</p>
+</section>
+
+<div class="footer">
+  {{FILL: 调研日期 · Phase · 源文件列表}}
+</div>
+
+</main>
+
+<script>
+(function() {
+  /* ── Theme toggle ── */
+  var theme = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', theme);
+  var btn = document.getElementById('theme-toggle');
+  if (btn) {
+    btn.textContent = theme === 'dark' ? '☀' : '🌙';
+    btn.addEventListener('click', function() {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      btn.textContent = next === 'dark' ? '☀' : '🌙';
+    });
+  }
+
+  /* ── Scroll spy ── */
+  var nav = document.getElementById('topnav');
+  if (!nav) return;
+  var links = nav.querySelectorAll('a[href^="#"]');
+  var sections = [];
+  links.forEach(function(a) {
+    var el = document.querySelector(a.getAttribute('href'));
+    if (el) sections.push({el:el, link:a});
+  });
+  window.addEventListener('scroll', function() {
+    var scrollY = window.scrollY + 100;
+    var current = null;
+    sections.forEach(function(s) {
+      if (s.el.offsetTop <= scrollY) current = s;
+    });
+    links.forEach(function(a) { a.classList.remove('on'); });
+    if (current) current.link.classList.add('on');
+  });
+})();
+</script>
+</body>
+</html>

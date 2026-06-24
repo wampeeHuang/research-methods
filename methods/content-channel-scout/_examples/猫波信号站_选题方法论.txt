@@ -1,0 +1,10 @@
+# 示例：猫波信号站 选题方法论
+# 方法：supply-demand-gap-scan（早期不完全版本）
+# 日期：2026-06
+
+文件路径：D:\workspace\lab\2026-06-16-猫波信号站\_archive\选题方法论.md
+
+场景：YouTube→B站搬运频道的选材标准
+与标准runbook的差异：素材驱动（YouTube翻译搬运）而非脚本驱动，有赞助检测环节
+
+备注：supply-demand-gap-scan 方法论的早期实践，验证了"品类分类+竞品密度+片源可达性"三步框架的通用性。

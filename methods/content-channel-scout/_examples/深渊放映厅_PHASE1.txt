@@ -1,0 +1,11 @@
+# 示例：深渊放映厅 Phase 1 选材调研
+# 方法：supply-demand-gap-scan
+# 日期：2026-06-23
+
+报告路径：D:\workspace\_output\深渊放映厅\_runtime\project-scheme\shenyuan-topic-selection\PHASE1_report.html
+
+场景：B站悬疑探案解说频道，从零做选材方向调研
+覆盖：需求侧5品类扫描、供给侧全球片源、交叉矩阵、竞品空白、片源地图、窗口紧迫度排序
+版式：editorial-scroll（7节滚动长页）
+
+备注：方法论的首次完整验证。过程中修正了D3竞品偏差（从"1家独大"纠正为8+玩家七区域蓝海）、D2壁垒认知（片源散=护城河≠放弃理由）。

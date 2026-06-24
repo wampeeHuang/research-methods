@@ -1,0 +1,11 @@
+# 示例：折光 ThinkPrism 产品决策报告
+# 方法：product-decision-gate（B→A→C 三关门禁）
+# 日期：2026-06
+
+报告路径：D:\workspace\lab\2026-06-14-折光\docs\PRD-思维棱镜.html
+
+场景：碎碎念→AI双卡片折射小程序，B→A→C全过
+覆盖：Gate B(用户痛苦验证)、Gate A(市场竞争+付费意愿)、Gate C(MVP执行计划)
+版式：A4 横版卡片（project-scheme 技能自带骨架）
+
+备注：product-decision-gate 方法论的首次完整验证。
